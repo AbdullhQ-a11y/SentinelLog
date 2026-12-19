@@ -4,3 +4,4 @@ __pycache__/
 !samples/login.log
 .env
 
+!samples/practice.log
