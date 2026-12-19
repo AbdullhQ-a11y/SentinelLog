@@ -28,6 +28,7 @@ function render(r){
     bar.append(node('span',ip),p,node('b',n));$('bars').append(bar);
   }
   if(!r.failed)$('bars').textContent='No failed logins.';
+  table('alerts',r.alerts,['time','system','ip','reason','line']);
   table('events',r.events.slice(-100).reverse(),['line','time','system','user','ip','result']);
 }
 async function api(path,body){
@@ -49,5 +50,6 @@ $('upload').onclick=()=>$('file').click();
 $('file').onchange=e=>{
   const f=e.target.files[0];if(f)load('/import',f.name,f);e.target.value='';
 };
-$('login').click();
+$('incident').onclick=()=>load('/incident','Sample / incident.txt');
+$('incident').click();
 

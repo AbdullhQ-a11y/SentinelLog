@@ -14,8 +14,7 @@ def parse(line):
     return moment, result, user, source, 'Demo'
 
 
-def detect(events):
-    return []
+from rules import detect
 
 
 def report(raw):
