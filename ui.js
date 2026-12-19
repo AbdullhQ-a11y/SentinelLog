@@ -28,7 +28,7 @@ function render(r){
     bar.append(node('span',ip),p,node('b',n));$('bars').append(bar);
   }
   if(!r.failed)$('bars').textContent='No failed logins.';
-  table('alerts',r.alerts,['time','system','ip','reason','line']);
+  table('alerts',r.alerts,['severity','time','system','ip','reason','line']);
   table('events',r.events.slice(-100).reverse(),['line','time','system','user','ip','result']);
 }
 async function api(path,body){

@@ -14,6 +14,7 @@ class Formats(unittest.TestCase):
 
     def test_utc(self):
         r = report(b'2026-01-02T03:00:00+03:00 host sshd[2]: Accepted password for u from ::1 port 22')
+        self.assertEqual(r['alerts'][0]['severity'], 'Low')
         self.assertEqual(r['events'][0]['time'], '2026-01-02T00:00:00')
 
     def test_reject_xml_dtd(self):
