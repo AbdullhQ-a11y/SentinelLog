@@ -30,5 +30,7 @@ def detect(events):
                                severity='High', reason='Success after failures', line=event['line']))
             queue.clear()
             active.pop(key)
+    for alert in alerts:
+        alert['technique'] = 'T1110' if alert['severity'] != 'Low' else 'Unmapped'
     return alerts
 
