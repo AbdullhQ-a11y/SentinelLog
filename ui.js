@@ -42,6 +42,7 @@ async function load(path,label,body){
   try{
     const r=await api(path,body);
     if(token!==seq)return;
+    r.name=r.name||label;
     render(r);$('status').textContent=label;
   }catch(e){if(token===seq)$('status').textContent='Previous view retained. '+e.message;}
 }
@@ -51,5 +52,19 @@ $('file').onchange=e=>{
   const f=e.target.files[0];if(f)load('/import',f.name,f);e.target.value='';
 };
 $('incident').onclick=()=>load('/incident','Sample / incident.txt');
+async function refresh(){
+  const rows=await api('/history');
+  $('history').replaceChildren(new Option('Saved cases · last 50',''));
+  for(const [id,date,name,count] of rows)$('history').add(new Option('#'+id+' · '+name+' · '+count+' events · '+date+' UTC',id));
+}
+$('history').onchange=e=>{if(e.target.value)load('/case/'+e.target.value,'Saved case #'+e.target.value);};
+$('save').onclick=async()=>{
+  if(!data)return;
+  try{
+    const r=await api('/save',JSON.stringify(data));
+    await refresh();$('status').textContent='Saved locally as case #'+r.id;
+  }catch(e){$('status').textContent=e.message;}
+};
+refresh().catch(()=>$('status').textContent='Local history unavailable');
 $('incident').click();
 

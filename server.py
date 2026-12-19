@@ -1,5 +1,7 @@
 """Loopback-only console. All routes are explicit."""
 import json
+import sqlite3
+from storage import history
 import threading
 import webbrowser
 from http.client import HTTPConnection
@@ -37,6 +39,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.send({}, 403)
         try:
             if self.command == 'GET':
+                if self.path == '/history':
+                    return self.send(history())
+                if self.path.startswith('/case/'):
+                    return self.send(history(number=int(self.path[6:])))
                 if self.path in STATIC:
                     name, mime = STATIC[self.path]
                     return self.send((ROOT / name).read_bytes(), mime=mime)
@@ -49,8 +55,13 @@ class Handler(BaseHTTPRequestHandler):
                         self.headers.get('Content-Type') != 'application/octet-stream'):
                     return self.send({}, 403)
                 size = int(self.headers.get('Content-Length', '0'))
-                if not 0 < size <= LIMIT:
+                if not 0 < size <= (12 * LIMIT if self.path == '/save' else LIMIT):
                     return self.send({'error': 'Choose a nonempty file up to 4 MiB.'}, 413)
+                if self.path == '/save':
+                    case = json.loads(self.rfile.read(size))
+                    if not isinstance(case, dict) or not isinstance(case.get('name'), str) or not isinstance(case.get('events'), list):
+                        raise ValueError
+                    return self.send(history(case))
                 if self.path == '/import':
                     return self.send(report(self.rfile.read(size)))
             self.send({}, 404)
@@ -58,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send({'error': 'Use UTF-8 text.'}, 422)
         except ValueError:
             self.send({'error': 'Invalid data or file limit exceeded.'}, 422)
-        except OSError:
+        except (OSError, sqlite3.Error):
             self.send({'error': 'Cannot read local file.'}, 500)
 
     do_GET = do_POST = handle_request
