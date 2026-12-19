@@ -1,0 +1,3 @@
+Jan 12 09:00:02 server sshd[401]: Failed password for invalid user admin from 192.0.2.50 port 51200 ssh2
+Jan 12 09:01:04 server sshd[402]: Accepted publickey for nour from 2001:db8::2 port 51100 ssh2
+Jan 12 09:01:10 server sshd[403]: Failed password for admin from 192.0.2.50 port 51202 ssh2

@@ -46,6 +46,9 @@ class Handler(BaseHTTPRequestHandler):
                 if self.path in STATIC:
                     name, mime = STATIC[self.path]
                     return self.send((ROOT / name).read_bytes(), mime=mime)
+                if self.path in ('/windows', '/linux'):
+                    name = 'windows.xml' if self.path == '/windows' else 'linux.txt'
+                    return self.send(report((ROOT / 'samples' / name).read_bytes()))
                 if self.path == '/incident':
                     return self.send(report((ROOT / 'samples/incident.txt').read_bytes()))
                 if self.path in ('/login', '/practice'):

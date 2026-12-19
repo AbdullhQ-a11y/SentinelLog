@@ -1,0 +1,10 @@
+<Events xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <Event>
+    <System><EventID>4625</EventID><TimeCreated SystemTime="2026-01-12T09:00:00Z"/></System>
+    <EventData><Data Name="TargetUserName">hana</Data><Data Name="IpAddress">192.0.2.23</Data></EventData>
+  </Event>
+  <Event>
+    <System><EventID>4624</EventID><TimeCreated SystemTime="2026-01-12T09:01:00Z"/></System>
+    <EventData><Data Name="TargetUserName">hana</Data><Data Name="IpAddress">192.0.2.23</Data></EventData>
+  </Event>
+</Events>

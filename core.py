@@ -1,17 +1,9 @@
 """Normalize events and build the selected case summary."""
 from collections import Counter
-from datetime import datetime
+from formats import records
 from ipaddress import ip_address
 
 LIMIT = 4 * 1024 * 1024
-
-
-def parse(line):
-    clock, kind, result, user, source = line.split()
-    if kind != 'Login' or result not in ('Success', 'Failed') or len(clock) != 8:
-        raise ValueError
-    moment = datetime.strptime(clock, '%H:%M:%S')
-    return moment, result, user, source, 'Demo'
 
 
 from rules import detect
@@ -22,11 +14,9 @@ def report(raw):
         raise ValueError('Maximum file size is 4 MiB.')
     events = []
     skipped = 0
-    for number, line in enumerate(raw.decode('utf-8-sig').splitlines(), 1):
-        if not line.strip():
-            continue
+    for number, record in records(raw.decode('utf-8-sig')):
         try:
-            moment, result, user, source, system = parse(line.strip())
+            moment, result, user, source, system = record
             if '%' in source or not user or len(user) > 128:
                 raise ValueError
             address = ip_address(source)

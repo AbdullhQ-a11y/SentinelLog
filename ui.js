@@ -66,5 +66,6 @@ $('save').onclick=async()=>{
   }catch(e){$('status').textContent=e.message;}
 };
 refresh().catch(()=>$('status').textContent='Local history unavailable');
+for(const os of ['windows','linux'])$(os).onclick=()=>load('/'+os,'Sample / '+os);
 $('incident').click();
 
