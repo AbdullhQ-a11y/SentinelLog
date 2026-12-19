@@ -38,6 +38,7 @@ async function api(path,body){
   return r;
 }
 async function load(path,label,body){
+  stopLive();
   const token=++seq;
   try{
     const r=await api(path,body);
@@ -67,5 +68,46 @@ $('save').onclick=async()=>{
 };
 refresh().catch(()=>$('status').textContent='Local history unavailable');
 for(const os of ['windows','linux'])$(os).onclick=()=>load('/'+os,'Sample / '+os);
+let timer, watching=false;
+function stopLive(){
+  clearTimeout(timer);watching=false;$('live').textContent='Watch file';
+}
+$('live').onclick=async()=>{
+  if(watching){++seq;stopLive();$('status').textContent='Paused · '+(data?.name||'');return;}
+  let handle;
+  try{
+    if(window.showOpenFilePicker){
+      [handle]=await window.showOpenFilePicker();
+    }
+  }catch(e){if(e.name!=='AbortError')$('status').textContent=e.message;return;}
+  const token=++seq;
+  watching=true;$('live').textContent='Pause';
+  let digest='';
+  async function tick(){
+    if(token!==seq)return;
+    try{
+      let r;
+      if(handle){
+        const file=await handle.getFile();
+        if(file.size>4194304)throw Error('Maximum watched file size is 4 MiB.');
+        const version=file.lastModified+'-'+file.size;
+        if(version!==digest){
+          r=file.size?await api('/import',file):{events:[],failed:0,skipped:0,sources:[],alerts:[]};
+          r.name=file.name;digest=version;
+        }
+      }else{
+        r=await api('/live/'+digest);
+        if(r.unchanged)r=null;else digest=r.digest;
+      }
+      if(token!==seq)return;
+      if(r)render(r);
+      $('status').textContent='LIVE · '+data.name+' · checked '+new Date().toLocaleTimeString();
+      timer=setTimeout(tick,2000);
+    }catch(e){
+      if(token===seq){stopLive();$('status').textContent='Watch stopped. '+e.message+' Check file access or start server.py --watch PATH.';}
+    }
+  }
+  tick();
+};
 $('incident').click();
 

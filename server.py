@@ -2,6 +2,8 @@
 import json
 import sqlite3
 from storage import history
+import argparse
+from watch import Watch
 import threading
 import webbrowser
 from http.client import HTTPConnection
@@ -39,6 +41,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send({}, 403)
         try:
             if self.command == 'GET':
+                if self.path.startswith('/live/') and getattr(self.server, 'watch', None):
+                    return self.send(self.server.watch.read(self.path[6:]))
                 if self.path == '/history':
                     return self.send(history())
                 if self.path.startswith('/case/'):
@@ -78,8 +82,9 @@ class Handler(BaseHTTPRequestHandler):
     do_GET = do_POST = handle_request
 
 
-def run():
+def run(path=None):
     with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server:
+        server.watch = Watch(path) if path else None
         url = 'http://%s:%d/' % server.server_address
         worker = threading.Thread(target=server.serve_forever, daemon=True)
         worker.start()
@@ -99,5 +104,7 @@ def run():
 
 
 if __name__ == '__main__':
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--watch", type=Path)
+    run(parser.parse_args().watch)
 
