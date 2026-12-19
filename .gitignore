@@ -5,3 +5,9 @@ __pycache__/
 .env
 
 !samples/practice.log
+*.sqlite3
+*.db
+*.csv
+*.json
+*.pdf
+!incident.pdf

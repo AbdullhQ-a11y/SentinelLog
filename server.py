@@ -94,7 +94,7 @@ def run(path=None):
             assert with_check.getresponse().status == 200
             with_check.close()
             print('Ready', url, '| Leave this window open. Ctrl+C to stop.', flush=True)
-            webbrowser.open(url)
+            webbrowser.open(url + ('#watch' if path else ''))
             while worker.is_alive():
                 worker.join(.5)
         except KeyboardInterrupt:

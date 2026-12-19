@@ -1,9 +1,23 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SentinelLog • Authentication</title><link rel="stylesheet" href="/ui.css">
-<header><strong>◩ &nbsp; SentinelLog</strong><span>Authentication monitor</span></header>
-<main><nav><h1>Login activity</h1><button id="incident">Incident</button><button id="login">Original</button><button id="practice">Practice</button>
-<button id="windows">Windows</button><button id="linux">Linux</button><button id="live">Watch file</button><button id="upload">Import log</button><input id="file" type="file" hidden></nav>
-<nav><select id="history" aria-label="Case history"></select><button id="save">Save locally</button></nav><p id="status" role="status"></p><div id="summary"></div>
-<section><h2>Detection alerts</h2><div id="alerts"></div></section>
-<section><h2>Failed logins by source</h2><div id="bars"></div></section>
-<section><h2>Events</h2><div id="events"></div></section></main><script src="/ui.js"></script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SentinelLog | Authentication monitor</title>
+<link rel="stylesheet" href="/ui.css">
+<header><strong>◩ &nbsp; SentinelLog</strong><span>AUTHENTICATION MONITOR &nbsp; / &nbsp; 1.0</span><b>● &nbsp; Local session</b></header>
+<main>
+<nav><h1>Login activity</h1>
+<button id="live">Watch file</button><button id="upload">＋ Import log</button><input id="file" type="file" hidden></nav>
+<nav id="samples"><span>SAMPLES</span><button id="incident">Incident</button><button id="login">Original</button><button id="practice">Practice</button><button id="windows">Windows</button><button id="linux">Linux</button></nav>
+<nav><select id="history" aria-label="Case history"></select><button id="save">Save locally</button><button id="json">JSON</button><button id="csv">CSV</button><button id="print">Print / PDF</button></nav>
+<p id="status" role="status"></p>
+<div id="summary"></div>
+<section><h2>Detection alerts</h2><div id="alerts"></div>
+<p>Review five failures in five minutes, a later success for a targeted user, or a login before 06:00. Confirm context before escalating.</p></section>
+<div class="panels"><section><h2>Activity over time</h2><canvas width="900" height="190" id="timeline" aria-label="Successes and failures by time interval"></canvas><div id="range"></div></section>
+<section><h2>Failed logins by source</h2><div id="bars"></div></section></div>
+<section><nav><h2>Event explorer</h2><input id="query" type="search" placeholder="Search user or IP" aria-label="Search user or IP"><select id="result" aria-label="Login outcome"><option value="">All outcomes</option><option>Failed</option><option>Success</option></select></nav>
+<p id="matches"></p><div id="events"></div>
+<nav><button id="prev">Previous</button><button id="next">Next</button></nav></section>
+<footer>UTF-8 · Up to 4 MiB / 10,000 events · Demo, Windows Security XML or Linux SSH text. Explicit offsets use UTC. Other times follow the source clock. Save locally stores this case in SQLite.</footer>
+</main><script src="/ui.js"></script></html>

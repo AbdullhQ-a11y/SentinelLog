@@ -9,3 +9,42 @@ section,.stat{padding:20px;background:#192331;border:1px solid #2c3c4f;border-ra
 .bar{padding:7px 0}.bar span{min-width:150px}progress{flex:1;accent-color:#f8a979}
 table{width:100%;text-align:left;border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid #304053}th{color:#afc1d7}td{overflow-wrap:anywhere}
 .Fail,.Failed,.High{color:#ff9b83}.Success{color:#72dfbe}.Medium{color:#ffce79}
+
+header b{margin-left:auto;font-size:13px}header span,#samples span,#status,footer,#matches,#range{font:13px/1.6 Consolas,monospace}
+nav{gap:9px;margin:0 0 14px}nav h2{margin:0 auto 0 0}
+button,select,input{font-size:14px;padding:8px 13px;max-width:100%}button:disabled{opacity:.45;cursor:default}
+#samples{border-bottom:1px solid #344253;padding-bottom:14px}
+#samples button{border-color:transparent;background:transparent;color:#cad8ec}
+#samples button:hover,#samples button.active{color:#7aefda;background:#1b3c42}
+#samples span,footer,#range{color:#a4b9d3}
+#history{max-width:min(420px,100%);margin-right:auto}
+#status{color:#76dac9}
+.stat:nth-child(2) b{color:#72dfbe}.stat:nth-child(3) b{color:#ff9b83}.stat:nth-child(5) b{color:#ffce79}
+.panels{display:grid;grid-template-columns:1.25fr 1fr;gap:15px}
+canvas{display:block;width:100%;height:110px}
+#alerts{max-height:330px;overflow:auto}
+#alerts th{position:sticky;top:0;background:#192331}
+#alerts td:first-child{font-weight:bold}
+td:first-child,td:nth-child(2){white-space:nowrap}
+#events{overflow:auto;margin-bottom:14px}
+.Low{color:#92cfff}
+@media(max-width:800px){.panels{display:block}main{padding:12px}header span{display:none}table{min-width:690px}.stat{padding:12px}}
+@page{size:A4 landscape;margin:11mm}
+@media print{
+ body,section,.stat,#alerts th{background:white!important}*{color:#132231!important}
+ nav button,nav input,nav select,#samples,footer,header b{display:none}
+ body,table,p{font-size:10pt}td,th{padding:4px}main,header{padding:0}
+ section,.stat{padding:8px;border-color:#aaa}#alerts,#events,section{max-height:none;overflow:visible}
+ tr,.panels{break-inside:avoid}.stat b{font-size:16pt}
+}
+@media print{
+  .panels+section{break-before:page}
+  .panels{display:grid;grid-template-columns:1.25fr 1fr}
+  section{margin:3pt 0;padding:5pt}
+  nav,h2,p{margin:3pt 0}h1{font-size:15pt}h2{font-size:12pt}
+  td,th{padding:2pt;font-size:9pt}
+  #alerts th{position:static}
+  canvas{height:65px}
+  .stat{padding:3pt 7pt;margin:0}
+  .bar{padding:2px 0}
+}
